@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Daily</title><style>
+:root{--bg:#f7f5f0;--ink:#1f2b29;--green:#2d5550;--green2:#244642;--orange:#ee7a3a;--mute:#6b7773;--card:#fffefb;--line:#e3e0d6;--tile:#e4e8e2;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#101615;--ink:#eaf0ee;--green:#1f3b37;--green2:#183230;--mute:#9aa8a4;--card:#18201f;--line:#2a3532;--tile:#222d2b}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1140px;margin:0 auto;padding:0 28px;position:relative}
+.deco{position:absolute;top:0;right:0;width:420px;height:230px;pointer-events:none;overflow:hidden;z-index:0}
+.deco i{position:absolute;display:block}
+.deco .sun{width:170px;height:170px;border-radius:50%;background:#f4be4b;top:-90px;right:150px}
+.deco .arc{width:300px;height:150px;border:4px solid var(--green);border-radius:0 0 300px 300px;border-top:0;top:-20px;right:80px;opacity:.9}
+.deco .wave{width:300px;height:140px;background:#9ec7c2;border-radius:100% 0 0 0;top:30px;right:-90px;transform:rotate(-12deg)}
+@media(prefers-color-scheme:dark){.deco{opacity:.35}}
+header.top{display:flex;align-items:center;justify-content:space-between;padding-top:26px;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:10px;font:700 22px var(--sans);color:var(--green);letter-spacing:-.02em;text-decoration:none}
+@media(prefers-color-scheme:dark){.logo{color:#cfe5e0}}
+.bars{display:flex;gap:3px;align-items:flex-end;height:22px}.bars b{display:block;width:5px;border-radius:3px;background:var(--orange)}
+.bars b:nth-child(1){height:9px}.bars b:nth-child(2){height:20px}.bars b:nth-child(3){height:14px}.bars b:nth-child(4){height:22px;background:var(--green)}
+.hnav{display:flex;gap:26px;align-items:center;font-size:14px;color:var(--green)}
+.hnav a{text-decoration:none}.hnav a:hover{text-decoration:underline}
+.btn{background:#dfe5df;color:var(--green);padding:10px 22px;border-radius:12px;font-weight:600;text-decoration:none}
+@media(prefers-color-scheme:dark){.hnav{color:#cfe5e0}.btn{background:#26332f;color:#cfe5e0}}
+h1.title{font:700 clamp(54px,9vw,96px)/1 var(--sans);letter-spacing:-.04em;color:var(--green);margin:64px 0 6px;position:relative;z-index:2}
+@media(prefers-color-scheme:dark){h1.title{color:#cfe5e0}}
+.subtitle{color:var(--mute);font-size:15px;margin:0 0 26px;position:relative;z-index:2}
+.note{font-size:13px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;max-width:780px;margin:0 0 22px}
+.filters{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:30px}
+.pillbar{display:flex;gap:2px;background:var(--green);border-radius:999px;padding:5px;overflow-x:auto;max-width:100%;border:2px solid var(--green2)}
+.pillbar button{all:unset;cursor:pointer;color:#fff;font:500 14px var(--sans);padding:11px 20px;border-radius:999px;white-space:nowrap}
+.pillbar button.on{background:#f7f5f0;color:var(--green);font-weight:600}
+.pillbar button:not(.on):hover{background:rgba(255,255,255,.12)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.chips small{color:var(--mute);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.chip{all:unset;cursor:pointer;font:600 13px var(--sans);padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--green);border-radius:34px 34px 34px 34px;overflow:hidden;margin-bottom:34px;min-height:380px;color:#fff}
+.hero .txt{padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
+.hero .eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f4be4b;margin-bottom:14px}
+.hero h2{font:600 clamp(28px,3.6vw,44px)/1.1 var(--sans);letter-spacing:-.025em;margin:0 0 16px}
+.hero p{margin:0 0 22px;font-size:15.5px;opacity:.92;max-width:460px}
+.readbtn{display:inline-flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;color:#fff}
+.readbtn span{width:42px;height:42px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .15s}
+.readbtn:hover span{transform:translateX(4px)}
+.hero .media{border-radius:0;aspect-ratio:auto;min-height:300px}
+.media{position:relative;overflow:hidden;background:var(--tile);aspect-ratio:16/9}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.media img.bg{inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(22px) saturate(1.15) brightness(.9)}
+.tile{position:absolute;inset:0;background:var(--c);display:flex;align-items:flex-end;padding:18px;overflow:hidden;color:#fff}
+.tile::before,.tile::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.tile::before{width:170px;height:170px;right:-40px;top:-50px}.tile::after{width:90px;height:90px;right:60px;bottom:-30px;background:rgba(0,0,0,.12)}
+.tile svg{position:absolute;right:6%;top:7%;width:60%;height:auto;max-height:62%}
+.tile span{position:relative;font:700 clamp(22px,3vw,34px)/1.05 var(--sans);letter-spacing:-.02em;max-width:85%}
+.new{position:absolute;top:14px;left:14px;z-index:2;background:#fff;color:var(--green);font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px}
+.why a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:block;transition:transform .15s}
+.why a:hover{transform:translateY(-3px)}
+.why .n{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.why strong{display:block;font:600 17px/1.3 var(--sans);color:var(--green);margin-bottom:6px}
+@media(prefers-color-scheme:dark){.why strong{color:#cfe5e0}}
+.why span{font-size:14px;color:var(--mute)}
+.label{font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+section.cat{margin-bottom:54px;scroll-margin-top:20px}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.sec-h h2{font:700 28px/1.1 var(--sans);letter-spacing:-.02em;margin:0;color:var(--green)}
+@media(prefers-color-scheme:dark){.sec-h h2{color:#cfe5e0}}
+.sec-h p{margin:0;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 26px}
+.card{display:flex;flex-direction:column}
+.card .media{border-radius:20px;margin-bottom:14px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.cchip{font:600 12px var(--sans);padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.card h3{font:600 20px/1.25 var(--sans);letter-spacing:-.015em;margin:0 0 8px;color:var(--green)}
+@media(prefers-color-scheme:dark){.card h3{color:#d5e8e4}}
+.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--orange)}
+.desc{font-size:14.5px;color:var(--ink);opacity:.85;margin:0 0 12px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+details.why2{margin:0 0 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+details.why2 summary{cursor:pointer;list-style:none;padding:10px 14px;font:600 13px var(--sans);color:var(--c);display:flex;justify-content:space-between;align-items:center}
+details.why2 summary::-webkit-details-marker{display:none}
+details.why2 summary::after{content:"+";font-size:18px;line-height:1}
+details.why2[open] summary::after{content:"\2212"}
+details.why2 div{padding:0 14px 12px;font-size:14px}
+details.why2 em{display:block;font-style:normal;font-size:11.5px;color:var(--mute);margin-top:6px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.foot b{color:var(--ink);font-weight:600}
+.go{font-weight:700;text-decoration:none;color:var(--green);white-space:nowrap}
+@media(prefers-color-scheme:dark){.go{color:#cfe5e0}}
+.go:hover{color:var(--orange)}
+.hide{display:none!important}
+.empty{display:none;color:var(--mute);padding:30px 0}
+.colophon{border-top:1px solid var(--line);padding:22px 0 60px;color:var(--mute);font-size:12.5px;display:grid;gap:6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero .media{min-height:220px;order:-1}.why{grid-template-columns:1fr}.hnav a:not(.btn){display:none}}
+@media(max-width:600px){.deco{transform:scale(.5);transform-origin:top right;opacity:.8}.grid{grid-template-columns:1fr}.wrap{padding:0 18px}.hero .txt{padding:30px 24px}}
+@media print{.filters,.deco,.hnav{display:none}body{background:#fff}details.why2{open:true}.card{break-inside:avoid}}
+</style></head><body>
+<div class="deco"><i class="sun"></i><i class="arc"></i><i class="wave"></i></div>
+<div class="wrap"><header class="top"><a class="logo" href="#"><span class="bars"><b></b><b></b><b></b><b></b></span>AI Daily</a>
+<nav class="hnav"><a href="#work">Work</a><a href="#music">Music</a><a href="#creative">Creative</a><a href="#mobile">Mobile games</a></nav></header>
+<h1 class="title">Today</h1><p class="subtitle" id="sub"></p><p class="note" id="note"></p>
+<div class="filters"><div class="pillbar"><button class="on" data-c="all">All</button><button data-c="work">AI for Daily Life &amp; Work</button><button data-c="music">AI in Music</button><button data-c="creative">AI in Creative &amp; Design</button><button data-c="mobile">AI in Mobile Games</button></div><div class="chips"><small>Goal</small><button class="chip" data-g="AI Music">AI Music</button><button class="chip" data-g="AI Level Design">AI Level Design</button><button class="chip" data-g="AI NITRO">AI NITRO</button><button class="chip" data-f="1">Last 48h</button><button class="chip" data-x="1">Open all angles</button></div></div>
+<main id="main"></main>
+<div class="colophon"><div id="gen"></div><div>"Why it matters to us" is an inference from the Amanotes business context file, not from the sources. Images are hotlinked and fall back to a color tile if a source removes them.</div></div></div>
+<script>
+const M={"wave":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><g fill=\"#fff\"><rect x=\"24\" y=\"58\" width=\"12\" height=\"24\" rx=\"6\"/><rect x=\"46\" y=\"38\" width=\"12\" height=\"64\" rx=\"6\"/><rect x=\"68\" y=\"20\" width=\"12\" height=\"100\" rx=\"6\" fill=\"#f4be4b\"/><rect x=\"90\" y=\"46\" width=\"12\" height=\"48\" rx=\"6\"/><rect x=\"112\" y=\"28\" width=\"12\" height=\"84\" rx=\"6\"/><rect x=\"134\" y=\"50\" width=\"12\" height=\"40\" rx=\"6\" fill=\"#ee7a3a\"/><rect x=\"156\" y=\"36\" width=\"12\" height=\"68\" rx=\"6\"/></g></svg>","nodes":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><path d=\"M100 40L48 100M100 40l52 60M48 100h104\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"40\" r=\"16\" fill=\"#f4be4b\"/><circle cx=\"48\" cy=\"100\" r=\"12\" fill=\"#fff\"/><circle cx=\"152\" cy=\"100\" r=\"12\" fill=\"#fff\"/><circle cx=\"100\" cy=\"40\" r=\"6\" fill=\"#ee7a3a\"/></svg>","chip":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><rect x=\"56\" y=\"30\" width=\"88\" height=\"80\" rx=\"12\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"76\" y=\"50\" width=\"48\" height=\"40\" rx=\"6\" fill=\"#f4be4b\"/><path d=\"M72 30V14M100 30V14M128 30V14M72 126v-16M100 126v-16M128 126v-16M56 55H40M56 85H40M144 55h16M144 85h16\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"70\" r=\"6\" fill=\"#ee7a3a\"/></svg>","shield":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><path d=\"M100 14l56 20v38c0 32-24 50-56 60-32-10-56-28-56-60V34z\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M72 72l20 20 38-40\" stroke=\"#f4be4b\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"168\" cy=\"26\" r=\"6\" fill=\"#ee7a3a\"/></svg>","bench":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><rect x=\"22\" y=\"14\" width=\"56\" height=\"108\" rx=\"12\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 24h16\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"106\" r=\"4\" fill=\"#fff\"/><path d=\"M92 112h92\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"100\" y=\"78\" width=\"16\" height=\"34\" rx=\"3\" fill=\"#fff\" opacity=\".85\"/><rect x=\"126\" y=\"56\" width=\"16\" height=\"56\" rx=\"3\" fill=\"#fff\" opacity=\".85\"/><rect x=\"152\" y=\"36\" width=\"16\" height=\"76\" rx=\"3\" fill=\"#f4be4b\"/><path d=\"M96 30h92\" stroke=\"#ee7a3a\" stroke-width=\"3\" stroke-dasharray=\"6 6\" stroke-linecap=\"round\"/></svg>","plug":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><circle cx=\"100\" cy=\"70\" r=\"46\" fill=\"#f4be4b\" opacity=\".9\"/><rect x=\"18\" y=\"48\" width=\"56\" height=\"44\" rx=\"10\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M74 58h22M74 82h22\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"112\" y=\"48\" width=\"56\" height=\"44\" rx=\"10\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"58\" r=\"4\" fill=\"#fff\"/><circle cx=\"124\" cy=\"82\" r=\"4\" fill=\"#fff\"/><path d=\"M168 70h18M10 70h8\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"190\" cy=\"70\" r=\"5\" fill=\"#ee7a3a\"/></svg>","cube":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><path d=\"M100 14l54 30v60l-54 30-54-30V44z\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 44l54 30 54-30M100 74v60\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M100 14l54 30-54 30-54-30z\" fill=\"#f4be4b\" opacity=\".9\"/><circle cx=\"170\" cy=\"22\" r=\"6\" fill=\"#ee7a3a\"/></svg>","frame":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><rect x=\"28\" y=\"20\" width=\"144\" height=\"100\" rx=\"12\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"64\" cy=\"54\" r=\"12\" fill=\"#f4be4b\"/><path d=\"M28 104l40-34 30 24 26-20 48 40\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M150 36l4 8 8 4-8 4-4 8-4-8-8-4 8-4z\" fill=\"#ee7a3a\"/></svg>","grid":"<svg viewBox=\"0 0 200 140\" aria-hidden=\"true\"><g stroke=\"#fff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"18\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"80\" y=\"18\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"130\" y=\"18\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"30\" y=\"68\" width=\"40\" height=\"40\" rx=\"8\"/><rect x=\"130\" y=\"68\" width=\"40\" height=\"40\" rx=\"8\"/></g><rect x=\"80\" y=\"68\" width=\"40\" height=\"40\" rx=\"8\" fill=\"#f4be4b\"/><circle cx=\"100\" cy=\"88\" r=\"7\" fill=\"#ee7a3a\"/></svg>"};
+const CATS={work:["AI for Daily Life & Work","Agents, automation, assistants, workflows","#2f6f6a"],music:["AI in Music","Generation, vocals, audio, tools for musicians","#e0702a"],creative:["AI in Creative & Design","Image, video, 3D, VFX, animation, UX/UI","#7b62b3"],mobile:["AI in Mobile Games","Dev tools, art pipelines, UA and monetization","#3b78a8"]};
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const media=(it,c,cls)=>`<div class="media" style="--c:${c}"><div class="tile">${M[it.m]||M.grid}<span>${E(it.s.split(" (")[0])}</span></div>${it.i?`<img class="bg" src="${E(it.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"><img class="fg" src="${E(it.i)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.querySelectorAll('img').forEach(i=>i.remove())">`:""}${it.n?'<span class="new">New</span>':""}</div>`;
+const card=it=>{const c=CATS[it.c][2];return `<article class="card" data-cat="${it.c}" data-goal="${E(it.g)}" data-fresh="${it.f}" style="--c:${c}">${media(it,c)}<div class="meta"><span class="cchip">${E(CATS[it.c][0])}</span><span>${E(it.dt)}</span></div><h3><a href="${E(it.u)}" target="_blank" rel="noopener">${E(it.t)}</a></h3><p class="desc">${E(it.d)}</p><details class="why2"><summary>Why it matters to us</summary><div>${E(it.w)}<em>Inference from the Amanotes business context, not from the source.</em></div></details><div class="foot"><span><b>${E(it.s)}</b>${it.x?` &middot; <a class="go" style="font-weight:500" href="${E(it.x[1])}" target="_blank" rel="noopener">${E(it.x[0])}</a>`:""}</span><a class="go" href="${E(it.u)}" target="_blank" rel="noopener">Read &rarr;</a></div></article>`};
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(D=>{
+document.title="AI Daily - "+D.day+", "+D.date;
+const h=D.items[D.hero],hc=CATS[h.c];
+document.getElementById("sub").textContent=D.day+", "+D.date+" · "+D.items.length+" stories · edited for Amanotes Game Solution";
+document.getElementById("note").textContent=D.note;
+document.getElementById("gen").textContent="Generated "+D.gen+".";
+let o=`<div class="hero" style="--c:${hc[2]}"><div class="txt"><div class="eyebrow">Lead story &middot; ${E(hc[0])}</div><h2>${E(h.t)}</h2><p>${E(h.d)}</p><a class="readbtn" href="${E(h.u)}" target="_blank" rel="noopener"><span>&rarr;</span>Read full article</a></div>${media(h,hc[2])}</div><p class="label">Most relevant to Amanotes</p><div class="why">${D.top.map((t,i)=>`<a href="${E(t.u)}" target="_blank" rel="noopener"><div class="n">${i+1}</div><strong>${E(t.t)}</strong><span>${E(t.b)}</span></a>`).join("")}</div>`;
+for(const k in CATS){const l=D.items.filter(i=>i.c===k);if(!l.length)continue;o+=`<section class="cat" id="${k}" data-cat="${k}" style="--c:${CATS[k][2]}"><div class="sec-h"><div class="dot"></div><div><h2>${E(CATS[k][0])}</h2><p>${E(CATS[k][1])}</p></div></div><div class="grid">${l.map(card).join("")}</div></section>`}
+document.getElementById("main").innerHTML=o+'<p class="empty" id="empty">No stories match these filters.</p>';
+let cat="all",goal=null,fresh=false;const cards=[...document.querySelectorAll(".card")],secs=[...document.querySelectorAll("section.cat")];
+function apply(){cards.forEach(c=>c.classList.toggle("hide",!((cat==="all"||c.dataset.cat===cat)&&(!goal||c.dataset.goal===goal)&&(!fresh||c.dataset.fresh==="24h"))));let any=false;secs.forEach(s=>{const v=s.querySelectorAll(".card:not(.hide)").length;s.classList.toggle("hide",!v);if(v)any=true});document.getElementById("empty").style.display=any?"none":"block"}
+document.querySelectorAll(".pillbar button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".pillbar button").forEach(x=>x.classList.remove("on"));b.classList.add("on");cat=b.dataset.c;apply()});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{if(b.dataset.g){const on=b.classList.contains("on");document.querySelectorAll(".chip[data-g]").forEach(x=>x.classList.remove("on"));if(!on){b.classList.add("on");goal=b.dataset.g}else goal=null}else if(b.dataset.f){b.classList.toggle("on");fresh=b.classList.contains("on")}else if(b.dataset.x){b.classList.toggle("on");const v=b.classList.contains("on");document.querySelectorAll("details.why2").forEach(d=>d.open=v);b.textContent=v?"Close all angles":"Open all angles"}apply()});
+}).catch(()=>{document.getElementById("main").textContent="Could not load data.json"});
+</script></body></html>
